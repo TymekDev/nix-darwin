@@ -51,7 +51,14 @@ in
 
     system.keyboard.userKeyMapping = mkOption {
       internal = true;
-      type = types.listOf (types.attrsOf types.int);
+      type = types.listOf (
+        types.submodule {
+          options = {
+            HIDKeyboardModifierMappingSrc = mkOption { type = types.int; };
+            HIDKeyboardModifierMappingDst = mkOption { type = types.int; };
+          };
+        }
+      );
       default = [ ];
       description = ''
         List of keyboard mappings to apply, for more information see
